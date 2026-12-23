@@ -11,7 +11,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Bundesliga Tabelle
+      - name: Bundesliga Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -22,7 +22,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: 2.Bundesliga Tabelle
+      - name: 2. Bundesliga Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -35,7 +35,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Premier League Tabelle
+      - name: Premier League Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -46,7 +46,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Championship Tabelle
+      - name: Championship Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -57,7 +57,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: League One Tabelle
+      - name: League One Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -68,7 +68,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: League Two Tabelle
+      - name: League Two Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -81,7 +81,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: LaLiga Tabelle
+      - name: LaLiga Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -92,7 +92,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: LaLiga 2 Tabelle
+      - name: LaLiga 2 Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -105,7 +105,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Ligue one Tabelle
+      - name: Ligue 1 Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -116,7 +116,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Ligue 2 Tabelle
+      - name: Ligue 2 Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -129,7 +129,7 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: Serie A Tabelle
+      - name: Serie A Table
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
@@ -166,32 +166,32 @@ rest:
     scan_interval: 900
     timeout: 20
     sensor:
-      - name: UEFA Europameisterschaft A
+      - name: UEFA European Championship A
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][0]['standings']"
         json_attributes:
           - entries
-      - name: UEFA Europameisterschaft B
+      - name: UEFA European Championship B
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][1]['standings']"
         json_attributes:
           - entries
-      - name: UEFA Europameisterschaft C
+      - name: UEFA European Championship C
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][2]['standings']"
         json_attributes:
           - entries
-      - name: UEFA Europameisterschaft D
+      - name: UEFA European Championship D
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][3]['standings']"
         json_attributes:
           - entries
-      - name: UEFA Europameisterschaft E
+      - name: UEFA European Championship E
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][4]['standings']"
         json_attributes:
           - entries
-      - name: UEFA Europameisterschaft F
+      - name: UEFA European Championship F
         value_template: "{{ now() }}"
         json_attributes_path: "$['children'][5]['standings']"
         json_attributes:

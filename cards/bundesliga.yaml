@@ -1,9 +1,9 @@
 type: custom:flex-table-card
 entities:
-  include: sensor.bundesliga_tabelle
+  include: sensor.bundesliga_table
   exclude: zwave.unknown_node*
 columns:
-  - name: Platz
+  - name: Pos
     data: entries
     modify: |-
       const rank = x.stats.find((s) => s.name === "rank").value;
@@ -25,23 +25,23 @@ columns:
         '<div><img src="' + x.team.logos[0].href + '" style="height:20px;vertical-align:middle;">&nbsp;' + x.team.displayName + '</div>'
       else
         '<div><span style="display: inline-block;width: 20px;"></span>&nbsp;' + x.team.displayName + '</div>'
-  - name: Sp
+  - name: P
     data: entries
     modify: x.stats[0].value
     align: center
-  - name: S
+  - name: W
     data: entries
     modify: x.stats[7].value
     align: center
-  - name: U
+  - name: D
     data: entries
     modify: x.stats[6].value
     align: center
-  - name: "N"
+  - name: L
     data: entries
     modify: x.stats[1].value
     align: center
-  - name: Tor- Verhältniss
+  - name: Goals
     data: entries
     modify: |-
       {
@@ -50,13 +50,13 @@ columns:
         x.stats[4].value
       }
     align: center
-  - name: Differenz
+  - name: GD
     data: entries
     modify: >-
       (x.stats[2].value < 0) ? '<span style="color: red">' + x.stats[2].value +
       '</span>' : '<span style="color: green">' + x.stats[2].value + '</span>'
     align: center
-  - name: Pkt.
+  - name: Pts
     data: entries
     modify: x.stats[3].value
     align: center
