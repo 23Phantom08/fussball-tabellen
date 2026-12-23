@@ -16,7 +16,7 @@ The data comes from ESPN and is always up to date.
 
 # Installation
 
-All tables live in a single package file: `packages/fussball_tabellen.yaml`.
+All tables live in a single package file: `packages/football_tables.yaml`.
 Each competition is fetched only once, every 15 minutes.
 
 1. If you haven't already, enable packages in your `configuration.yaml`:
@@ -26,17 +26,17 @@ homeassistant:
   packages: !include_dir_named packages
 ```
 
-2. Create a `packages` folder in your `config` directory and copy `fussball_tabellen.yaml` into it.
+2. Create a `packages` folder in your `config` directory and copy `football_tables.yaml` into it.
    Simply delete any leagues you don't need.
 3. Check the configuration under Developer tools and restart Home Assistant.
 
-The sensors are then called, for example, `sensor.bundesliga_tabelle`, `sensor.premier_league_tabelle` or `sensor.uefa_champions_league`.
+The sensors are then called, for example, `sensor.bundesliga_table`, `sensor.premier_league_table` or `sensor.uefa_champions_league`.
 
 ## Table card
 
 The tables are displayed with the [flex-table-card](https://github.com/custom-cards/flex-table-card), which you can install through HACS.
 
-Ready-made cards are in the `karten` folder. Add a card, choose "Manual", paste the code
+Ready-made cards are in the `cards` folder. Add a card, choose "Manual", paste the code
 and set the sensor you want under `include:`.
 
 Note: the position column reads the value by its name (`rank`) instead of a fixed index.
