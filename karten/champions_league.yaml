@@ -1,22 +1,18 @@
 type: custom:flex-table-card
 entities:
-  include: sensor.bundesliga_tabelle
+  include: sensor.uefa_champions_league
   exclude: zwave.unknown_node*
 columns:
   - name: Platz
     data: entries
     modify: |-
-      x.current
-      if (x.stats[10].value >=17 )
-         '<div style="background-color: red;">' + x.stats[10].value + '</div>';
-      else if (x.stats[10].value >=16 )
-         '<div style="background-color: orange;">' + x.stats[10].value + '</div>';
-      else if (x.stats[10].value >=7 )
-         '<div style="background-color: black;">' + x.stats[10].value + '</div>';
-      else if (x.stats[10].value <=4 )
-         '<div style="background-color: green;">' + x.stats[10].value + '</div>';         
-      else if (x.stats[10].value <=6 )
-         '<div style="background-color: blue;">' + x.stats[10].value + '</div>';         
+      const rank = x.stats.find((s) => s.name === "rank").value;
+      if (rank >=25 )
+         '<div style="background-color: red;">' + rank + '</div>';
+      else if (rank >=9 )
+         '<div style="background-color: orange;">' + rank + '</div>';
+      else if (rank <=8 )
+         '<div style="background-color: green;">' + rank + '</div>';         
     align: center
   - name: Team
     data: entries
@@ -56,7 +52,7 @@ columns:
       (x.stats[2].value < 0) ? '<span style="color: red">' + x.stats[2].value +
       '</span>' : '<span style="color: green">' + x.stats[2].value + '</span>'
     align: center
-  - name: Pkt.
+  - name: Pkt
     data: entries
     modify: x.stats[3].value
     align: center
@@ -72,11 +68,8 @@ css:
   tbody tr td:nth-child(2): "width: 25%;"
   tbody tr td:nth-child(n+3): "width: 3%;"
   tbody tr:hover: "background-color: dimgrey!important; color:white!important;"
-  tbody tr:nth-child(4): "border-bottom: 2px solid green!important;"
-  tbody tr:nth-child(5): "border-bottom: 2px solid dodgerblue!important;"
-  tbody tr:nth-child(6): "border-bottom: 2px solid dodgerblue!important;"
-  tbody tr:nth-child(16): "border-bottom: 2px solid crimson!important;"
-  tbody tr:nth-child(15): "border-bottom: 2px solid yellow!important;"
+  tbody tr:nth-child(8): "border-bottom: 2px solid green!important;"
+  tbody tr:nth-child(24): "border-bottom: 2px solid crimson!important;"
 card_mod:
   style:
     .: |
@@ -87,7 +80,8 @@ card_mod:
       .card-header {
          padding-top: 6px!important;
          padding-bottom: 4px!important;
-         font-size: 20px!important;
+         font-size: 14px!important;
          line-height: 14px!important;
          font-weight: bold!important;
-       }                 
+       }
+       

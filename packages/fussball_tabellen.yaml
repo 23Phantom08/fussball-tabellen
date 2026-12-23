@@ -1,0 +1,198 @@
+# Fußball-Tabellen von ESPN als Home-Assistant-Package.
+# Eine Abfrage pro Wettbewerb, alle 15 Minuten (scan_interval: 900).
+# Nicht benötigte Ligen einfach löschen oder auskommentieren.
+
+rest:
+
+  #################### Deutschland ####################
+
+  # --- Bundesliga ------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/ger.1/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Bundesliga Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- 2. Bundesliga ---------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/ger.2/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: 2.Bundesliga Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### England ####################
+
+  # --- Premier League --------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/eng.1/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Premier League Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- Championship ----------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/eng.2/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Championship Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- League One ------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/eng.3/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: League One Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- League Two ------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/eng.4/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: League Two Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### Spanien ####################
+
+  # --- LaLiga ----------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/esp.1/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: LaLiga Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- LaLiga 2 --------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/esp.2/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: LaLiga 2 Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### Frankreich ####################
+
+  # --- Ligue 1 ---------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/fra.1/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Ligue one Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- Ligue 2 ---------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/fra.2/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Ligue 2 Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### Italien ####################
+
+  # --- Serie A ---------------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/ita.1/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: Serie A Tabelle
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### Europapokal ####################
+
+  # --- Champions League ------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: UEFA Champions League
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  # --- Europa League ---------------------------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.europa/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: UEFA Europa League
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+
+  #################### Europameisterschaft ####################
+
+  # --- Europameisterschaft Gruppe A-F ----------------------------------------
+  - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.euro/standings
+    scan_interval: 900
+    timeout: 20
+    sensor:
+      - name: UEFA Europameisterschaft A
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][0]['standings']"
+        json_attributes:
+          - entries
+      - name: UEFA Europameisterschaft B
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][1]['standings']"
+        json_attributes:
+          - entries
+      - name: UEFA Europameisterschaft C
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][2]['standings']"
+        json_attributes:
+          - entries
+      - name: UEFA Europameisterschaft D
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][3]['standings']"
+        json_attributes:
+          - entries
+      - name: UEFA Europameisterschaft E
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][4]['standings']"
+        json_attributes:
+          - entries
+      - name: UEFA Europameisterschaft F
+        value_template: "{{ now() }}"
+        json_attributes_path: "$['children'][5]['standings']"
+        json_attributes:
+          - entries
