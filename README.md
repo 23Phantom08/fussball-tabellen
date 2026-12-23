@@ -1,61 +1,48 @@
-# Fussball-Tabellen
+# Football Tables
 
-Hier entsteht eine Fussball Tabellen Auswahl für Verschiedene Ligen und Meisterschaften.
-Es wird über ESPN abgerufen und ist immer aktuell.
+Football league tables for Home Assistant, covering several leagues and tournaments.
+The data comes from ESPN and is always up to date.
 
-### Die Folgenden Tabellen habe ich hinzugefügt
-   Englische Ligen 1-4 (Premier League, Championship, League One, League Two)
-   
-   Bundesliga 1&2
-   
-   Spanische Liga 1&2
-   
-   Französische Liga 1&2
+### Included tables
 
-   Serie A
-
-   Champions League
-
-   Europa League
-
-   Europameisterschaft Gruppe A-F
-
+- Germany: Bundesliga, 2. Bundesliga
+- England: Premier League, Championship, League One, League Two
+- Spain: LaLiga, LaLiga 2
+- France: Ligue 1, Ligue 2
+- Italy: Serie A
+- Champions League
+- Europa League
+- European Championship, groups A–F
 
 # Installation
 
-Alle Tabellen stecken in einer Package-Datei: `packages/fussball_tabellen.yaml`.
-Jeder Wettbewerb wird nur einmal abgefragt, alle 15 Minuten.
+All tables live in a single package file: `packages/fussball_tabellen.yaml`.
+Each competition is fetched only once, every 15 minutes.
 
-1. Falls noch nicht vorhanden, in der `configuration.yaml` Packages aktivieren:
+1. If you haven't already, enable packages in your `configuration.yaml`:
 
 ```yaml
 homeassistant:
   packages: !include_dir_named packages
 ```
 
-2. Den Ordner `packages` in euer `config`-Verzeichnis anlegen und `fussball_tabellen.yaml` hineinkopieren.
-   Ligen, die ihr nicht braucht, einfach löschen.
-3. Unter Entwicklerwerkzeuge die Konfiguration prüfen und Home Assistant neu starten.
+2. Create a `packages` folder in your `config` directory and copy `fussball_tabellen.yaml` into it.
+   Simply delete any leagues you don't need.
+3. Check the configuration under Developer tools and restart Home Assistant.
 
-Die Sensoren heißen dann z. B. `sensor.bundesliga_tabelle`, `sensor.premier_league_tabelle` oder `sensor.uefa_champions_league`.
+The sensors are then called, for example, `sensor.bundesliga_tabelle`, `sensor.premier_league_tabelle` or `sensor.uefa_champions_league`.
 
-## Tabellen-Karte
+## Table card
 
-Für die Tabelle braucht ihr die flex-table-card, die ihr über HACS installieren könnt.
-Wie man HACS installiert, findet ihr im Link.
+The tables are displayed with the [flex-table-card](https://github.com/custom-cards/flex-table-card), which you can install through HACS.
 
-Link zum Thomas von "Steuer dein Leben" um HACS zu installieren: https://youtu.be/s9LAMHqfTxs
+Ready-made cards are in the `karten` folder. Add a card, choose "Manual", paste the code
+and set the sensor you want under `include:`.
 
-Link zur flex-table-card: https://github.com/custom-cards/flex-table-card
+Note: the position column reads the value by its name (`rank`) instead of a fixed index.
+ESPN changed the order of the values, which made every table show position 0.
 
-Fertige Karten liegen im Ordner `karten`. Karte hinzufügen, "Manuell" wählen, den Code hineinkopieren
-und bei `include:` den gewünschten Sensor eintragen.
+# Final words
 
-Hinweis: Der Tabellenplatz wird über seinen Namen (`rank`) gelesen und nicht mehr über eine feste Position.
-ESPN hat die Reihenfolge der Werte geändert, dadurch stand vorher überall Platz 0.
-
-
-# Schlusswort
-
-Ihr könnt gerne Verbesserungsvorschläge machen oder selber anpassen.
-Viel Spaß mit den Tabellen und wenn es Fragen gibt, könnt Ihr mir gerne schreiben.
+Suggestions for improvement are welcome, and feel free to adapt everything to your needs.
+Have fun with the tables, and if you have any questions, just get in touch.

@@ -1,10 +1,10 @@
-# Fußball-Tabellen von ESPN als Home-Assistant-Package.
-# Eine Abfrage pro Wettbewerb, alle 15 Minuten (scan_interval: 900).
-# Nicht benötigte Ligen einfach löschen oder auskommentieren.
+# Football tables from ESPN as a Home Assistant package.
+# One request per competition, every 15 minutes (scan_interval: 900).
+# Simply delete or comment out the leagues you don't need.
 
 rest:
 
-  #################### Deutschland ####################
+  #################### Germany ####################
 
   # --- Bundesliga ------------------------------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/ger.1/standings
@@ -74,7 +74,7 @@ rest:
         json_attributes:
           - entries
 
-  #################### Spanien ####################
+  #################### Spain ####################
 
   # --- LaLiga ----------------------------------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/esp.1/standings
@@ -98,7 +98,7 @@ rest:
         json_attributes:
           - entries
 
-  #################### Frankreich ####################
+  #################### France ####################
 
   # --- Ligue 1 ---------------------------------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/fra.1/standings
@@ -122,7 +122,7 @@ rest:
         json_attributes:
           - entries
 
-  #################### Italien ####################
+  #################### Italy ####################
 
   # --- Serie A ---------------------------------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/ita.1/standings
@@ -135,7 +135,7 @@ rest:
         json_attributes:
           - entries
 
-  #################### Europapokal ####################
+  #################### European cups ####################
 
   # --- Champions League ------------------------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.champions/standings
@@ -159,9 +159,9 @@ rest:
         json_attributes:
           - entries
 
-  #################### Europameisterschaft ####################
+  #################### European Championship ####################
 
-  # --- Europameisterschaft Gruppe A-F ----------------------------------------
+  # --- European Championship groups A-F ----------------------------------------
   - resource: https://site.web.api.espn.com/apis/v2/sports/soccer/uefa.euro/standings
     scan_interval: 900
     timeout: 20
